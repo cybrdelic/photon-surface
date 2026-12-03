@@ -1,27 +1,54 @@
 # Photon Surface
 
-An interactive WebGPU study of translucent jade and rough mineral inclusions. The browser ray marches a procedural signed-distance field and evaluates a lightweight, stylized single-scatter model. No textures, API keys, or external 3D models are required.
+A realtime WebGPU material study of translucent jade. Orbit a backlit stone, then switch to the cross-section or structure view to see where smoother jade gives way to rough mineral inclusions.
 
-![Stock Photon Surface jade rendered through its browser viewer](docs/evidence/stock-photon-jade.png)
+<p align="center">
+  <a href="docs/evidence/photon-surface-walkthrough.mp4"><img src="docs/evidence/readme-hero.gif" alt="Interactive Photon Surface jade under a moving camera" width="100%" /></a><br />
+  <sub><b>Jade material viewer</b> &middot; Archived browser capture &middot; <a href="docs/evidence/photon-surface-walkthrough.mp4">Watch full clip (MP4)</a></sub>
+</p>
 
-[Watch an archived browser walkthrough (MP4)](docs/evidence/photon-surface-walkthrough.mp4)
-The recording shows an earlier UI iteration; the still above is from the stock viewer.
+## Gallery
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="docs/evidence/stock-photon-jade.png"><img src="docs/evidence/stock-photon-jade.png" alt="Jade under light" width="300" /></a><br />
+      <b>Jade under light</b><br />
+      <sub>Stock browser preset, rendered in the viewer.</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="docs/evidence/readme-detail-b.jpg"><img src="docs/evidence/readme-detail-b.jpg" alt="Inspect the sample" width="300" /></a><br />
+      <b>Inspect the sample</b><br />
+      <sub>A frame from the archived interactive walkthrough.</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="docs/evidence/aether-point-boundary-control.png"><img src="docs/evidence/aether-point-boundary-control.png" alt="Aether boundary test" width="300" /></a><br />
+      <b>Aether boundary test</b><br />
+      <sub>A separate native control, not the browser renderer.</sub>
+    </td>
+  </tr>
+</table>
 
-## Run locally
+## Highlights
 
-Use a current Node.js LTS and a WebGPU-enabled browser. Serve the app on localhost or HTTPS.
+- **Procedural interior.** A signed-distance field defines the stone; its material field assigns smooth jade and rougher regions in depth.
+- **Inspect what’s inside.** Switch between beauty, slices, material structure, normals, and ray-march diagnostics.
+- **Run without a key or external model.** React is bundled. The original Tailwind styling and Inter font still use their CDNs.
+
+## Quick start
+
+Use a current Node.js LTS and a WebGPU-enabled browser. Serve the viewer on localhost or HTTPS.
 
 ```sh
 npm install
 npm run dev
-npm test
-npm run build
 ```
 
-The app bundles React locally. The original Tailwind styling and Inter font still load from their CDNs. Move the pointer to orbit and scroll to zoom. The viewer includes the shaded result, the fractional-dimension field, cross sections and ray-march diagnostics.
+## Project layout
 
-## Scope and validation
+- [`shaders.ts`](shaders.ts) — procedural volume, silhouette and diagnostic modes.
+- [`components/WebGPUCanvas.tsx`](components/WebGPUCanvas.tsx) — WebGPU canvas and frame loop.
+- [`tests/`](tests/) — numerical checks for the density transition.
 
-- The built-in browser backlight uses an artistic visibility estimate and no physical source falloff. The project is a realtime material study, not a converged renderer.
-- The density ramp now uses ordered WGSL edges. The CPU test checks equivalent endpoint, midpoint, and sampled profile values. It does not certify a browser/GPU run.
-- [Native Aether boundary control](docs/evidence/aether-point-boundary-control.png): with the same native geometry, volume and camera, a smooth source exit substantially reduced column-aligned residual in the right-hand region. Native Aether is a separate reference experiment, not this web app's renderer. The original control changed both the exit normal and stencil rejection; the effects have not yet been individually rendered.
+## Verify
+
+Run `npm test` and `npm run build`. The browser light is stylized. The linked Aether control probes column bands under a different renderer and does not establish hardware parity.
