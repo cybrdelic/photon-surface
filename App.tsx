@@ -2,7 +2,15 @@
 import React, { useState } from 'react';
 import WebGPUCanvas from './components/WebGPUCanvas';
 import { SceneType, VisualizationMode, ManifoldParams } from './types';
-import { Layers, Eye, Move, MousePointer2, ZoomIn, Sliders, ScanLine, Bug, Gem } from 'lucide-react';
+import Layers from 'lucide-react/dist/esm/icons/layers.js';
+import Eye from 'lucide-react/dist/esm/icons/eye.js';
+import Move from 'lucide-react/dist/esm/icons/move.js';
+import MousePointer2 from 'lucide-react/dist/esm/icons/mouse-pointer-2.js';
+import ZoomIn from 'lucide-react/dist/esm/icons/zoom-in.js';
+import Sliders from 'lucide-react/dist/esm/icons/sliders-horizontal.js';
+import ScanLine from 'lucide-react/dist/esm/icons/scan-line.js';
+import Bug from 'lucide-react/dist/esm/icons/bug.js';
+import Gem from 'lucide-react/dist/esm/icons/gem.js';
 
 const App: React.FC = () => {
   const [visMode, setVisMode] = useState<VisualizationMode>(VisualizationMode.RENDER);

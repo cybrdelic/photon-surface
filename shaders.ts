@@ -107,7 +107,7 @@ fn map(p: vec3<f32>) -> vec3<f32> {
     }
     
     // 4. DENSITY
-    let base_density = smoothstep(0.1, -0.3, d);
+    let base_density = 1.0 - smoothstep(-0.3, 0.1, d);
     
     return vec3<f32>(d, dim, base_density);
 }
@@ -224,7 +224,6 @@ fn main_fragment(@location(0) uv : vec2<f32>) -> @location(0) vec4<f32> {
         
         // SURFACE SPECULAR
         let dim_factor = smoothstep(2.0, 2.9, hit_dim);
-        let surface_roughness = mix(0.1, 0.8, dim_factor);
         let spec_power = mix(32.0, 2.0, dim_factor);
         let spec = pow(max(dot(n, h), 0.0), spec_power); 
         // Reduced specular contribution on rough parts

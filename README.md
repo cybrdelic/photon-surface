@@ -1,20 +1,27 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Photon Surface
 
-# Run and deploy your AI Studio app
+An interactive WebGPU study of translucent jade and rough mineral inclusions. The browser ray marches a procedural signed-distance field and evaluates a lightweight, stylized single-scatter model. No textures, API keys, or external 3D models are required.
 
-This contains everything you need to run your app locally.
+![Stock Photon Surface jade rendered through its browser viewer](docs/evidence/stock-photon-jade.png)
 
-View your app in AI Studio: https://ai.studio/apps/drive/1VR5GS2Rqb0ag_VzSIzWtQV5ZLqb031X3
+[Watch an archived browser walkthrough (MP4)](docs/evidence/photon-surface-walkthrough.mp4)
+The recording shows an earlier UI iteration; the still above is from the stock viewer.
 
-## Run Locally
+## Run locally
 
-**Prerequisites:**  Node.js
+Use a current Node.js LTS and a WebGPU-enabled browser. Serve the app on localhost or HTTPS.
 
+```sh
+npm install
+npm run dev
+npm test
+npm run build
+```
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+The app bundles React locally. The original Tailwind styling and Inter font still load from their CDNs. Move the pointer to orbit and scroll to zoom. The viewer includes the shaded result, the fractional-dimension field, cross sections and ray-march diagnostics.
+
+## Scope and validation
+
+- The built-in browser backlight uses an artistic visibility estimate and no physical source falloff. The project is a realtime material study, not a converged renderer.
+- The density ramp now uses ordered WGSL edges. The CPU test checks equivalent endpoint, midpoint, and sampled profile values. It does not certify a browser/GPU run.
+- [Native Aether boundary control](docs/evidence/aether-point-boundary-control.png): with the same native geometry, volume and camera, a smooth source exit substantially reduced column-aligned residual in the right-hand region. Native Aether is a separate reference experiment, not this web app's renderer. The original control changed both the exit normal and stencil rejection; the effects have not yet been individually rendered.
